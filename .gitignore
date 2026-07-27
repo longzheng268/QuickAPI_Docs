@@ -5,3 +5,5 @@ dist/
 .vuepress/.temp/
 *.log
 .DS_Store
+
+.gh-config/

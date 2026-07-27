@@ -21,43 +21,45 @@ export default defineUserConfig({
     docsDir: '.',
 
     navbar: [
-      { text: '首页', link: '/' },
-      { text: '快速开始', link: '/guide/' },
-      { text: 'API 接口', link: '/api/' },
-      { text: '模型列表', link: '/api/models/' },
-      { text: '价格说明', link: '/pricing/' },
+      { text: '首页', link: '/zh/' },
+      { text: '快速开始', link: '/zh/guide/' },
+      { text: 'AI 技能', link: '/zh/guide/skills.html' },
+      { text: 'API 接口', link: '/zh/api/' },
+      { text: '模型列表', link: '/zh/api/models/' },
+      { text: '价格说明', link: '/zh/pricing/' },
       { text: '模型广场', link: 'https://api.quickapi.store' },
       {
         text: '🌐 语言',
         children: [
-          { text: '中文', link: '/' },
+          { text: '中文', link: '/zh/' },
           { text: 'English', link: '/en/' },
         ],
       },
     ],
 
     sidebar: {
-      '/guide/': [
+      '/zh/guide/': [
         {
           text: '使用指南',
           children: [
-            '/guide/README.md',
-            '/guide/quickstart.md',
-            '/guide/cc-switch.md',
-            '/guide/manual-config.md',
-            '/guide/authentication.md',
-            '/guide/errors.md',
+            '/zh/guide/README.md',
+            '/zh/guide/quickstart.md',
+            '/zh/guide/cc-switch.md',
+            '/zh/guide/manual-config.md',
+            '/zh/guide/skills.md',
+            '/zh/guide/authentication.md',
+            '/zh/guide/errors.md',
           ],
         },
       ],
-      '/api/': [
+      '/zh/api/': [
         {
           text: 'API 接口',
           children: [
-            '/api/README.md',
-            '/api/chat.md',
-            '/api/models.md',
-            '/api/user.md',
+            '/zh/api/README.md',
+            '/zh/api/chat.md',
+            '/zh/api/models.md',
+            '/zh/api/user.md',
           ],
         },
       ],
@@ -70,6 +72,7 @@ export default defineUserConfig({
             '/en/guide/quickstart.md',
             '/en/guide/cc-switch.md',
             '/en/guide/manual-config.md',
+            '/en/guide/skills.md',
             '/en/guide/authentication.md',
             '/en/guide/errors.md',
           ],

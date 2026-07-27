@@ -380,6 +380,39 @@ Add to MimoCode config file:
 
 ---
 
+
+---
+
+## More Application Integrations
+
+In addition to the AI coding tools listed above, QuickAPI also supports the following applications and platforms:
+
+| Application | Type | Description |
+|-------------|------|-------------|
+| **AionUi** | Desktop Office Agent | Free open-source Cowork with multi-model support, file management, and real-time preview |
+| **Cherry Studio** | Desktop AI Client | Powerful AI assistant client with multi-model conversation support |
+| **DeepChat** | AI Agent Client | Open-source full-featured AI Agent client |
+| **Memoh** | AI Agent Platform | Containerized AI agent platform, each bot runs in an independent container with long-term memory and multi-channel access |
+| **FluentRead** | Translation Plugin | AI-driven smart reading and translation assistant |
+| **LangBot** | Chatbot Framework | LLM-based chatbot development platform with instant messaging support |
+| **LunaTranslator** | Translation Tool | Real-time translation tool for games and documents |
+| **AstrBot** | Agent Chatbot | Open-source all-in-one Agent chatbot platform |
+| **Factory Droid CLI** | Automation Workflow | AI agent tool for automated workflows |
+
+### General Integration Method
+
+Most applications only need the following information to connect to QuickAPI:
+
+| Config Item | Value | Description |
+|-------------|-------|-------------|
+| API Base URL | `https://api.quickapi.store/v1` | Default access address |
+| API Key | Your API Key | Get from console |
+| Model Name | Refer to Model Plaza | Real-time model list |
+
+::: tip Tip
+Refer to each application's official documentation for specific configuration steps. If the application supports OpenAI compatible mode, it can directly connect to QuickAPI.
+:::
+
 ## ❓ FAQ
 
 ### Q: Do I need to configure each tool separately?
