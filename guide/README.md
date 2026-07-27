@@ -10,7 +10,7 @@ icon: lightbulb
 ## 目录
 
 - [快速开始](./quickstart.md) - 5 分钟内完成接入
-- [CC-Switch 接入](./cc-switch.md) - 通过 CC-Switch 接入 Codex、Claude Code、VSCode 等工具
+- [一键配置](./one-click-config.md) - 傻瓜式一键接入各类常见 AI 编程工具
 - [手动配置](./manual-config.md) - 特殊环境下直接编辑配置文件接入
 - [认证方式](./authentication.md) - 了解 API Key 的使用
 - [错误处理](./errors.md) - 常见错误码和解决方案

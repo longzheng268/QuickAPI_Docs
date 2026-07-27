@@ -1,5 +1,5 @@
 ---
-title: CC-Switch 接入
+title: 一键配置
 icon: shuffle
 order: 2
 ---

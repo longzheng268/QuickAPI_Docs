@@ -27,7 +27,7 @@ The lower the multiplier, the less you actually pay, and the better the deal. Pl
 
 ## View Detailed Pricing
 
-Please visit the **[Models](/en/models/)** page for official pricing and detailed information for each model.
+Please visit the **[Models](https://docs.quickapi.store/en/api/models.html)** page for official pricing and detailed information for each model.
 
 ## Recharge
 

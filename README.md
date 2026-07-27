@@ -59,5 +59,5 @@ print(response.choices[0].message.content)
 
 - [使用指南](/guide/) - 快速了解如何使用 QuickAPI
 - [API 接口](/api/) - 详细的 API 接口文档
-- [模型列表](/models/) - 支持的模型列表和价格
-- [价格说明](/pricing/) - 计费方式和价格详情
+- [模型列表](https://docs.quickapi.store/zh/api/models.html) - 支持的模型列表和价格
+- [价格说明](https://docs.quickapi.store/zh/pricing/) - 计费方式和价格详情

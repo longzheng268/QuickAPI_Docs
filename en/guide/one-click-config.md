@@ -1,5 +1,5 @@
 ---
-title: CC-Switch Integration
+title: One-Click Configuration
 icon: shuffle
 order: 2
 ---

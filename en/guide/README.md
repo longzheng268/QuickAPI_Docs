@@ -10,7 +10,7 @@ Welcome to QuickAPI! This guide will help you get started quickly and make the m
 ## Table of Contents
 
 - [Quick Start](./quickstart.md) - Get started in 5 minutes
-- [CC-Switch Integration](./cc-switch.md) - Access Codex, Claude Code, VSCode via CC-Switch
+- [One-Click Configuration](./one-click-config.md) - One-click setup for popular AI coding tools
 - [Manual Configuration](./manual-config.md) - Direct config file editing for special environments
 - [Authentication](./authentication.md) - Learn about API Key usage
 - [Error Handling](./errors.md) - Common error codes and solutions
