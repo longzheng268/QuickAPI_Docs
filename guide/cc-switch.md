@@ -1,0 +1,419 @@
+---
+title: CC-Switch 接入
+icon: shuffle
+order: 2
+---
+
+# CC-Switch 一键接入指南
+
+> **傻瓜式操作** — 只需 3 步，即可在 Codex、Claude Code、VSCode 等所有 AI 编程工具中接入 QuickAPI。
+
+## 第一步：安装 CC-Switch
+
+从 [CC-Switch 官网](https://cc-switch.io) 下载并安装。
+
+::: warning ⚠️ GNU/Linux 用户注意
+CC-Switch 主要支持 Windows 和 macOS。如果你是 Ubuntu/Debian 用户（尤其是 ROS 工程师），可能无法安装。请直接跳到 [手动配置教程](./manual-config.md)。
+:::
+
+## 第二步：添加 QuickAPI 配置
+
+打开 CC-Switch，点击 **添加配置**，填入以下信息：
+
+| 配置项 | 值 |
+|--------|-----|
+| 配置名称 | QuickAPI（或任意名称） |
+| API Base URL | `https://api.quickapi.store/v1` |
+| API Key | 你的 API Key |
+| Provider | OpenAI |
+
+## 第三步：选择你要使用的 AI 工具
+
+在 CC-Switch 的工具列表中，点击你要使用的工具旁边的 **启用** 按钮即可。
+
+| 工具 | 说明 | 版本 |
+|------|------|------|
+| **Codex** | OpenAI 官方 AI 编程助手 | TUI / APP |
+| **Claude Code** | Anthropic 官方编程工具 | TUI / APP |
+| **OpenCode** | 开源 AI 编程工具 | TUI / APP |
+| **Roocode** | VSCode 插件 | 插件 |
+| **Codex (VSCode)** | VSCode 版 Codex | 插件 |
+| **Claude Code (VSCode)** | VSCode 版 Claude Code | 插件 |
+| **Copilot** | VSCode Copilot（OpenAI 兼容模式） | 插件 |
+| **Hermes** | 智能 AI 编程助手 | TUI |
+| **OpenClaw** | 开源 AI 编程工具 | TUI |
+| **MimoCode** | 轻量级 AI 编程助手 | TUI |
+
+::: tip 💡 一键搞定
+启用后，CC-Switch 会自动为所选工具配置好 API 地址和 Key，无需再手动修改任何配置文件。
+:::
+
+---
+
+## 🌐 选择接入节点（自动测速）
+
+CC-Switch 支持**同时添加所有节点**，自动测速并选择最快的：
+
+### 操作步骤
+
+1. 在 CC-Switch 中进入 **节点管理**
+2. 依次添加以下 4 个节点：
+
+| 节点名称 | 地址 | 说明 |
+|---------|------|------|
+| 默认（推荐） | `https://api.quickapi.store/v1` | 全国通用 |
+| 北京节点 | `https://api-bj.quickapi.store/v1` | 华北地区 |
+| 香港节点 | `https://quickapi.lz-0315.com/v1` | 海外/港澳台 |
+| IX 直链 | `https://api-bj.lz-0315.com/v1` | 相当于直连北京腾讯云 |
+
+3. 点击 **🔄 自动测速** 按钮
+4. CC-Switch 自动测试每个节点的延迟
+5. 测速完成后，自动选择最快的节点
+
+::: tip 💡 建议
+开启 **自动切换** 功能，当当前节点不可用时，CC-Switch 会自动切换到其他可用节点，保证不断线。
+:::
+
+---
+
+## 📊 用量查询与余额显示
+
+CC-Switch 可以实时显示你的账户余额和流量使用情况。
+
+::: danger ⚠️ 重要：两种令牌完全不同！
+| 类型 | 用途 | 获取位置 |
+|------|------|---------|
+| **API Key** | 调用 AI 接口 | 控制台 → **API Keys** |
+| **访问令牌** | 查询用量/余额 | 控制台 → **个人安全设置** |
+
+两者**完全不同**，请勿混淆！
+:::
+
+### 配置步骤
+
+1. 在 CC-Switch 中点击 **用量查询** → **启用**
+2. **预设模板** 选择 **NEWAPI**
+3. **访问令牌**：从 [QuickAPI 控制台](https://api.quickapi.store) → **个人安全设置** 中复制
+4. 粘贴到 CC-Switch 中，保存
+
+---
+
+## 🔧 各工具详细配置示例
+
+> 以下提供每个工具的完整配置示例。使用 CC-Switch 可以自动完成这些配置，但了解底层配置有助于排查问题。
+
+### npm / nvm 镜像配置（中国用户）
+
+安装 TUI 版工具前，建议先配置国内镜像加速：
+
+#### npm 镜像
+
+```bash
+# 使用淘宝镜像
+npm config set registry https://registry.npmmirror.com
+
+# 验证
+npm config get registry
+```
+
+#### nvm 镜像
+
+```bash
+# 设置 nvm 镜像源
+export NVM_NODEJS_ORG_MIRROR=https://npmmirror.com/mirrors/node
+
+# Windows (PowerShell)
+$env:NVM_NODEJS_ORG_MIRROR="https://npmmirror.com/mirrors/node"
+```
+
+---
+
+### Codex
+
+#### TUI 版
+
+```bash
+# 1. 安装（使用国内镜像）
+npm config set registry https://registry.npmmirror.com
+npm install -g @openai/codex
+
+# 2. 配置环境变量
+# Linux / macOS
+export OPENAI_BASE_URL="https://api.quickapi.store/v1"
+export OPENAI_API_KEY="YOUR_API_KEY"
+
+# Windows PowerShell
+$env:OPENAI_BASE_URL="https://api.quickapi.store/v1"
+$env:OPENAI_API_KEY="YOUR_API_KEY"
+
+# 3. 启动
+codex
+```
+
+#### 配置文件方式
+
+在 `~/.codex/config.toml` 中添加：
+
+```toml
+[api]
+base_url = "https://api.quickapi.store/v1"
+key = "YOUR_API_KEY"
+```
+
+#### APP 版
+
+从 OpenAI 官网下载桌面应用，然后在设置中配置：
+- API Base URL: `https://api.quickapi.store/v1`
+- API Key: `YOUR_API_KEY`
+
+---
+
+### Claude Code
+
+#### TUI 版
+
+```bash
+# 1. 安装（使用国内镜像）
+npm config set registry https://registry.npmmirror.com
+npm install -g @anthropic-ai/claude-code
+
+# 2. 配置环境变量
+# Linux / macOS
+export ANTHROPIC_BASE_URL="https://api.quickapi.store/v1"
+export ANTHROPIC_API_KEY="YOUR_API_KEY"
+
+# Windows PowerShell
+$env:ANTHROPIC_BASE_URL="https://api.quickapi.store/v1"
+$env:ANTHROPIC_API_KEY="YOUR_API_KEY"
+
+# 3. 启动
+claude
+```
+
+#### 配置文件方式
+
+在 `~/.claude/config.json` 中添加：
+
+```json
+{
+  "apiUrl": "https://api.quickapi.store/v1",
+  "apiKey": "YOUR_API_KEY"
+}
+```
+
+#### APP 版
+
+从 Anthropic 官网下载桌面应用，然后在设置中配置：
+- API Base URL: `https://api.quickapi.store/v1`
+- API Key: `YOUR_API_KEY`
+
+---
+
+### OpenCode
+
+#### TUI 版
+
+```bash
+# 1. 安装（使用国内镜像）
+npm config set registry https://registry.npmmirror.com
+npm install -g opencode
+
+# 2. 配置环境变量
+# Linux / macOS
+export OPENAI_BASE_URL="https://api.quickapi.store/v1"
+export OPENAI_API_KEY="YOUR_API_KEY"
+
+# Windows PowerShell
+$env:OPENAI_BASE_URL="https://api.quickapi.store/v1"
+$env:OPENAI_API_KEY="YOUR_API_KEY"
+
+# 3. 启动
+opencode
+```
+
+#### 配置文件方式
+
+在 OpenCode 配置文件中添加：
+
+```json
+{
+  "api_base": "https://api.quickapi.store/v1",
+  "api_key": "YOUR_API_KEY",
+  "model": "gpt-4o-mini"
+}
+```
+
+#### APP 版
+
+从官网下载桌面应用，然后在设置中配置：
+- API Base URL: `https://api.quickapi.store/v1`
+- API Key: `YOUR_API_KEY`
+
+---
+
+### VSCode 插件
+
+#### Roocode
+
+在 VSCode 设置（`settings.json`）中添加：
+
+```json
+{
+  "roocode.apiBaseUrl": "https://api.quickapi.store/v1",
+  "roocode.apiKey": "YOUR_API_KEY",
+  "roocode.model": "gpt-4o-mini"
+}
+```
+
+#### Codex (VSCode)
+
+```json
+{
+  "codex.apiBaseUrl": "https://api.quickapi.store/v1",
+  "codex.apiKey": "YOUR_API_KEY"
+}
+```
+
+#### Claude Code (VSCode)
+
+```json
+{
+  "claude.apiBaseUrl": "https://api.quickapi.store/v1",
+  "claude.apiKey": "YOUR_API_KEY"
+}
+```
+
+#### VSCode Copilot（OpenAI 兼容插件）
+
+```json
+{
+  "copilot.openai.apiBaseUrl": "https://api.quickapi.store/v1",
+  "copilot.openai.apiKey": "YOUR_API_KEY",
+  "copilot.openai.model": "gpt-4o-mini"
+}
+```
+
+---
+
+### Hermes
+
+#### 环境变量
+
+```bash
+# Linux / macOS
+export OPENAI_BASE_URL="https://api.quickapi.store/v1"
+export OPENAI_API_KEY="YOUR_API_KEY"
+
+# Windows PowerShell
+$env:OPENAI_BASE_URL="https://api.quickapi.store/v1"
+$env:OPENAI_API_KEY="YOUR_API_KEY"
+```
+
+#### 配置文件
+
+在 Hermes 配置目录中创建或编辑 `config.json`：
+
+```json
+{
+  "api_base": "https://api.quickapi.store/v1",
+  "api_key": "YOUR_API_KEY",
+  "model": "gpt-4o-mini"
+}
+```
+
+---
+
+### OpenClaw
+
+#### 环境变量
+
+```bash
+# Linux / macOS
+export OPENAI_BASE_URL="https://api.quickapi.store/v1"
+export OPENAI_API_KEY="YOUR_API_KEY"
+
+# Windows PowerShell
+$env:OPENAI_BASE_URL="https://api.quickapi.store/v1"
+$env:OPENAI_API_KEY="YOUR_API_KEY"
+```
+
+#### 配置文件
+
+在 OpenClaw 配置目录中编辑：
+
+```json
+{
+  "api": {
+    "base_url": "https://api.quickapi.store/v1",
+    "api_key": "YOUR_API_KEY"
+  }
+}
+```
+
+---
+
+### MimoCode
+
+#### 环境变量
+
+```bash
+# Linux / macOS
+export OPENAI_BASE_URL="https://api.quickapi.store/v1"
+export OPENAI_API_KEY="YOUR_API_KEY"
+
+# Windows PowerShell
+$env:OPENAI_BASE_URL="https://api.quickapi.store/v1"
+$env:OPENAI_API_KEY="YOUR_API_KEY"
+```
+
+#### 配置文件
+
+在 MimoCode 配置文件中添加：
+
+```json
+{
+  "api_base": "https://api.quickapi.store/v1",
+  "api_key": "YOUR_API_KEY",
+  "model": "gpt-4o-mini"
+}
+```
+
+---
+
+## ❓ 常见问题
+
+### Q: 需要为每个工具单独配置吗？
+
+A: **不需要！** 使用 CC-Switch 可以一次配置，所有工具通用。
+
+### Q: 支持哪些模型？
+
+A: 支持所有 OpenAI 和 Anthropic 兼容的模型。请访问 [模型广场](https://api.quickapi.store) 查看实时列表。
+
+### Q: 如何选择最优节点？
+
+A: 在 CC-Switch 中添加所有 4 个节点，点击 **自动测速**，会自动选择最快的。
+
+### Q: API Key 在哪里获取？
+
+A: 登录 [QuickAPI 控制台](https://api.quickapi.store) → **API Keys** 页面。
+
+### Q: 访问令牌在哪里获取？
+
+A: 登录 [QuickAPI 控制台](https://api.quickapi.store) → **个人安全设置** 页面。注意：**访问令牌 ≠ API Key**！
+
+### Q: 支付有什么注意事项？
+
+A: 支付**必须使用** `https://api.quickapi.store`，只有该地址与支付网关做过校验。
+
+### Q: 我的 Linux 电脑无法安装 CC-Switch 怎么办？
+
+A: 请参考 [手动配置教程](./manual-config.md)，直接编辑配置文件即可。
+
+### Q: npm 安装很慢怎么办？
+
+A: 配置淘宝镜像：`npm config set registry https://registry.npmmirror.com`
+
+### Q: nvm 下载 Node.js 很慢怎么办？
+
+A: 设置镜像：`export NVM_NODEJS_ORG_MIRROR=https://npmmirror.com/mirrors/node`
