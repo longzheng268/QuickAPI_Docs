@@ -10,7 +10,7 @@ export default defineUserConfig({
   bundler: viteBundler(),
 
   locales: {
-    '/': {
+    '/zh/': {
       lang: 'zh-CN',
       title: 'QuickAPI_快快API网络商店 官方文档',
       description: 'QuickAPI 官方文档 - 快速接入 AI 大模型能力',
@@ -30,36 +30,44 @@ export default defineUserConfig({
     docsDir: '.',
 
     locales: {
-      '/': {
+      '/zh/': {
         navbar: [
-          { text: '首页', link: '/' },
-          { text: '快速开始', link: '/guide/' },
-          { text: 'API 接口', link: '/api/' },
+          { text: '首页', link: '/zh/' },
+          { text: '快速开始', link: '/zh/guide/' },
+          { text: '价格说明', link: '/zh/pricing/' },
+          { text: 'API 接口', link: '/zh/api/' },
           { text: '模型广场', link: 'https://api.quickapi.store' },
         ],
         sidebar: {
-          '/guide/': [
+          '/zh/guide/': [
             {
               text: '使用指南',
               children: [
-                '/guide/README.md',
-                '/guide/quickstart.md',
-                '/guide/one-click-config.md',
-                '/guide/manual-config.md',
-                '/guide/skills.md',
-                '/guide/authentication.md',
-                '/guide/errors.md',
+                '/zh/guide/README.md',
+                '/zh/guide/quickstart.md',
+                '/zh/guide/one-click-config.md',
+                '/zh/guide/manual-config.md',
+                '/zh/guide/skills.md',
+                '/zh/guide/authentication.md',
+                '/zh/guide/errors.md',
               ],
             },
           ],
-          '/api/': [
+          '/zh/api/': [
             {
               text: 'API 接口',
               children: [
-                '/api/README.md',
-                '/api/chat.md',
-                '/api/models.md',
-                '/api/user.md',
+                '/zh/api/README.md',
+                '/zh/api/chat.md',
+                '/zh/api/responses.md',
+                '/zh/api/responses-compact.md',
+                '/zh/api/messages.md',
+                '/zh/api/models.md',
+                '/zh/api/gemini.md',
+                '/zh/api/rerank.md',
+                '/zh/api/images.md',
+                '/zh/api/embeddings.md',
+                '/zh/api/user.md',
               ],
             },
           ],
@@ -69,6 +77,7 @@ export default defineUserConfig({
         navbar: [
           { text: 'Home', link: '/en/' },
           { text: 'Quick Start', link: '/en/guide/' },
+          { text: 'Pricing', link: '/en/pricing/' },
           { text: 'API Reference', link: '/en/api/' },
           { text: 'Model Square', link: 'https://api.quickapi.store' },
         ],
@@ -93,7 +102,14 @@ export default defineUserConfig({
               children: [
                 '/en/api/README.md',
                 '/en/api/chat.md',
+                '/en/api/responses.md',
+                '/en/api/responses-compact.md',
+                '/en/api/messages.md',
                 '/en/api/models.md',
+                '/en/api/gemini.md',
+                '/en/api/rerank.md',
+                '/en/api/images.md',
+                '/en/api/embeddings.md',
                 '/en/api/user.md',
               ],
             },

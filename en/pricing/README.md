@@ -27,19 +27,19 @@ The lower the multiplier, the less you actually pay, and the better the deal. Pl
 
 ## View Detailed Pricing
 
-Please visit the **[Models](https://docs.quickapi.store/en/api/models.html)** page for official pricing and detailed information for each model.
+Please visit the **[Models](/en/api/models.html)** page for official pricing and detailed information for each model.
 
 ## Recharge
 
 ::: warning ⚠️ Important Reminder
-Payment **must use** `https://api.quickapi.store`. Only this address has been verified with the payment gateway.
+Payment **must use** the `https://api.quickapi.store` address. Only this address has been verified with the payment gateway.
 If you use other addresses for payment, please contact customer service.
 :::
 
 1. Log in to [QuickAPI Console](https://api.quickapi.store)
 2. Go to the **Recharge** page
-3. Select recharge amount
-4. Choose payment method (Alipay/WeChat/Bank Card)
-5. Complete payment
+3. Select the recharge amount
+4. Choose payment method (Alipay / WeChat / Bank Card)
+5. Complete the payment
 
-Once the recharge is credited, you can start using services at the current multiplier.
+After the recharge amount is credited, you can start using it at the current multiplier.

@@ -1,63 +1,18 @@
 ---
 home: true
-title: QuickAPI 文档中心
+title: QuickAPI Documentation
 heroText: QuickAPI
-tagline: 快速、稳定、高效的 AI 大模型 API 服务平台
-actions:
-  - text: 快速开始 →
-    link: /guide/
-    type: primary
-  - text: API 接口
-    link: /api/
-    type: default
-features:
-  - title: 多节点接入
-    details: 北京腾讯云、阿里云 ESA、香港 Cloudflare Tunnel、IX 直链，多种接入方式满足不同地区需求
-  - title: 统一 API 格式
-    details: 兼容 OpenAI API 格式，无需修改代码即可快速接入
-  - title: 丰富的模型
-    details: 支持 DeepSeek-V4-Pro、Kimi-K3、GPT-5.4、Claude-4.6、Gemini-3.1-Pro、Qwen3.6、GLM-5.1、Llama4 等最新主流大模型
-  - title: 按量计费
-    details: 灵活的计费方式，按 Token 用量付费，无最低消费限制
-footer: MIT Licensed | Copyright © 2025-2026 QuickAPI
+tagline: Fast, Stable, and Efficient AI LLM API Service Platform
 ---
 
-## 🚀 快速接入
-
-QuickAPI 提供与 OpenAI 兼容的 API 接口，您只需修改 `base_url` 和 `api_key` 即可开始使用。
-
-```python
-from openai import OpenAI
-
-client = OpenAI(
-    base_url="https://api.quickapi.store/v1",
-    api_key="your-api-key"
-)
-
-response = client.chat.completions.create(
-    model="gpt-4o-mini",
-    messages=[{"role": "user", "content": "Hello!"}]
-)
-print(response.choices[0].message.content)
-```
-
-## 🌐 接入地址
-
-| 接入方式 | 地址 | 说明 |
-|---------|------|------|
-| 北京腾讯云 → 阿里云 ESA | `https://api-bj.quickapi.store` | 先到北京腾讯云再到阿里云 ESA |
-| 直接到阿里云 ESA | `https://api.quickapi.store` | 默认推荐接入地址 |
-| 香港 Cloudflare Tunnel | `https://quickapi.lz-0315.com` | 香港用户推荐 |
-| IX 直链腾讯云服务器 | `api-bj.lz-0315.com` | IX 直链方式 |
-
-::: warning ⚠️ 支付重要提醒
-支付功能**必须使用** `https://api.quickapi.store`，只有该地址与支付网关做过校验。
-如使用其他地址进行支付，需联系客服处理。
-:::
-
-## 📖 文档导航
-
-- [使用指南](/guide/) - 快速了解如何使用 QuickAPI
-- [API 接口](/api/) - 详细的 API 接口文档
-- [模型列表](https://docs.quickapi.store/zh/api/models.html) - 支持的模型列表和价格
-- [价格说明](https://docs.quickapi.store/zh/pricing/) - 计费方式和价格详情
+<div style="text-align: center; padding: 60px 0;">
+  <h2>QuickAPI 文档中心</h2>
+  <p style="margin-bottom: 30px; color: #666;">Please select your language / 请选择语言</p>
+  <div>
+    <a href="/zh/" style="display: inline-block; padding: 14px 48px; margin: 0 12px; background: #3eaf7c; color: #fff; border-radius: 8px; text-decoration: none; font-size: 18px; font-weight: 500;">中文</a>
+    <a href="/en/" style="display: inline-block; padding: 14px 48px; margin: 0 12px; background: #3eaf7c; color: #fff; border-radius: 8px; text-decoration: none; font-size: 18px; font-weight: 500;">English</a>
+  </div>
+  <p style="margin-top: 40px; color: #999; font-size: 14px;">
+    <a href="/zh/" style="color: #3eaf7c;">中文文档</a> &nbsp;|&nbsp; <a href="/en/" style="color: #3eaf7c;">English Docs</a>
+  </p>
+</div>

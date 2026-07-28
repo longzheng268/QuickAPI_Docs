@@ -51,3 +51,10 @@ You can create multiple API Keys for different scenarios:
 - Rotate API Keys regularly
 - Regenerate immediately if compromised
 :::
+
+### Key Permissions
+
+You can configure for each API Key in the console:
+- **Model Restriction**: Limit the key to access only specific models
+- **IP Whitelist**: Restrict usage to specific IP addresses
+- **Quota Limit**: Set maximum usage quota for the key

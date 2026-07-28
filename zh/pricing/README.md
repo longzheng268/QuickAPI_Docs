@@ -27,7 +27,7 @@ icon: dollar-sign
 
 ## 查看详细价格
 
-请访问 **[模型列表](https://docs.quickapi.store/zh/api/models.html)** 查看各模型的官方定价和详细信息。
+请访问 **[模型列表](/zh/api/models.html)** 查看各模型的官方定价和详细信息。
 
 ## 充值方式
 
