@@ -12,17 +12,30 @@ This guide will help you integrate QuickAPI in 5 minutes.
 
 Visit [QuickAPI](https://api.quickapi.store) to register an account.
 
+<img src="../../public/images/quickstart/register-page.png" alt="Registration Page" style="border-radius:8px;border:1px solid var(--border-color);" />
+
+> 👆 Fill in your email and password, then click **Register** to create an account.
+
 ## 2. Get API Key
 
 After login, go to the **API Keys** page in the console to create your API Key.
 
-::: warning ⚠️ Security Tip
+<img src="../../public/images/quickstart/api-keys-page.png" alt="API Keys Page" style="border-radius:8px;border:1px solid var(--border-color);" />
+
+> 👆 Click the **Create** button to generate a new API Key. Copy and save it securely.
+
+<MacosWindow title="⚠️ Security Tip" variant="warning">
+
 Keep your API Key safe and never share it with others. If you suspect a leak, regenerate it immediately.
-:::
+
+</MacosWindow>
 
 ## 3. Make Your First Request
 
-### Using curl
+<CodeTabs :tabs="['curl', 'Python', 'Node.js']">
+<template #tab-0>
+
+<MacosWindow title="Terminal — curl Request">
 
 ```bash
 curl https://api.quickapi.store/v1/chat/completions \
@@ -36,7 +49,12 @@ curl https://api.quickapi.store/v1/chat/completions \
   }'
 ```
 
-### Using Python (OpenAI SDK)
+</MacosWindow>
+
+</template>
+<template #tab-1>
+
+<MacosWindow title="Terminal — Python (OpenAI SDK)">
 
 ```python
 from openai import OpenAI
@@ -56,7 +74,12 @@ response = client.chat.completions.create(
 print(response.choices[0].message.content)
 ```
 
-### Using Node.js
+</MacosWindow>
+
+</template>
+<template #tab-2>
+
+<MacosWindow title="Terminal — Node.js">
 
 ```javascript
 import OpenAI from 'openai';
@@ -75,6 +98,11 @@ const response = await client.chat.completions.create({
 
 console.log(response.choices[0].message.content);
 ```
+
+</MacosWindow>
+
+</template>
+</CodeTabs>
 
 ## 4. Choose Access Point
 

@@ -3,6 +3,7 @@ home: true
 title: QuickAPI 文档中心
 heroText: QuickAPI
 tagline: 快速、稳定、高效的 AI 大模型 API 服务平台
+heroFullScreen: true
 actions:
   - text: 快速开始 →
     link: /zh/guide/
@@ -21,6 +22,8 @@ features:
     details: 灵活的计费方式，按 Token 用量付费，无最低消费限制
 footer: MIT Licensed | Copyright © 2025-2026 QuickAPI
 ---
+
+<AnimatedBackground />
 
 ## 🚀 快速接入
 

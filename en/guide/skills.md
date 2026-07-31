@@ -27,9 +27,11 @@ All Skills work with the following AI coding tools:
 | **OpenCode** | Open Source AI Coding Tool | Supports TUI / APP versions |
 | **MimoCode** | AI Coding Assistant | Lightweight AI coding tool |
 
-::: tip Tip
+<MacosWindow title="💡 Tip" variant="tip">
+
 Any AI tool that supports the Skills protocol can work with QuickAPI. If your tool is not listed, refer to its documentation for custom Skills configuration.
-:::
+
+</MacosWindow>
 
 ## Installation & Configuration
 
@@ -65,6 +67,8 @@ Claude Code supports configuration via environment variables or config file:
 
 **Environment Variables:**
 
+<MacosWindow title="Terminal — Claude Code Env Vars">
+
 ```bash
 # Linux / macOS
 export ANTHROPIC_BASE_URL="https://api.quickapi.store/v1"
@@ -75,9 +79,13 @@ $env:ANTHROPIC_BASE_URL="https://api.quickapi.store/v1"
 $env:ANTHROPIC_API_KEY="YOUR_API_KEY"
 ```
 
+</MacosWindow>
+
 **Config File:**
 
 Add to `~/.claude/config.json`:
+
+<MacosWindow title="Terminal — Edit ~/.claude/config.json">
 
 ```json
 {
@@ -86,12 +94,16 @@ Add to `~/.claude/config.json`:
 }
 ```
 
+</MacosWindow>
+
 :::
 ::: tab "OpenAI Codex"
 
 Codex supports configuration via environment variables or config file:
 
 **Environment Variables:**
+
+<MacosWindow title="Terminal — Codex Env Vars">
 
 ```bash
 # Linux / macOS
@@ -103,9 +115,13 @@ $env:OPENAI_BASE_URL="https://api.quickapi.store/v1"
 $env:OPENAI_API_KEY="YOUR_API_KEY"
 ```
 
+</MacosWindow>
+
 **Config File:**
 
 Add to `~/.codex/config.toml`:
+
+<MacosWindow title="Terminal — Edit ~/.codex/config.toml">
 
 ```toml
 [api]
@@ -113,10 +129,14 @@ base_url = "https://api.quickapi.store/v1"
 key = "YOUR_API_KEY"
 ```
 
+</MacosWindow>
+
 :::
 ::: tab "OpenClaw"
 
 OpenClaw is a self-hosted AI assistant platform configured via web interface:
+
+<MacosWindow title="OpenClaw — Web UI Steps">
 
 1. Log in to OpenClaw admin panel
 2. Go to **Settings** -> **API Configuration**
@@ -126,10 +146,14 @@ OpenClaw is a self-hosted AI assistant platform configured via web interface:
 
 After configuration, you can use `/newapi` commands directly in conversation to manage QuickAPI resources.
 
+</MacosWindow>
+
 :::
 ::: tab "Cursor / Windsurf"
 
 Both Cursor and Windsurf support custom API configuration:
+
+<MacosWindow title="Cursor / Windsurf — Settings Steps">
 
 1. Open editor settings (`Ctrl/Cmd + ,`)
 2. Find **AI Settings** or **Model Settings**
@@ -138,6 +162,8 @@ Both Cursor and Windsurf support custom API configuration:
    - API Base URL: `https://api.quickapi.store/v1`
    - API Key: your API Key
    - Model name: refer to Model Plaza
+
+</MacosWindow>
 
 :::
 ::::
@@ -148,21 +174,33 @@ Both Cursor and Windsurf support custom API configuration:
 
 Ask directly in your AI editor:
 
+<MacosWindow title="Example Prompt">
+
 ```
 What models are available?
 ```
 
+</MacosWindow>
+
 ### Check Account Balance
+
+<MacosWindow title="Example Prompt">
 
 ```
 What is my account balance?
 ```
 
+</MacosWindow>
+
 ### Switch Current Model
+
+<MacosWindow title="Example Prompt">
 
 ```
 Switch to gpt-4o-mini model
 ```
+
+</MacosWindow>
 
 ## FAQ
 

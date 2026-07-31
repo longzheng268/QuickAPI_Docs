@@ -1,0 +1,375 @@
+// ============================================================
+// QuickAPI Docs — Global Theme Styles
+// Dark/Light mode + macOS window + Laser animation
+// ================================================= ----------====================
+
+// --- Light mode (default) ---
+:root {
+  // Brand
+  --theme-color: #00c896;
+  --theme-color-light: #33d3ab;
+  --theme-color-dark: #00a87d;
+  --theme-color-darker: #008a67;
+
+  // Background
+  --bg-color: #ffffff;
+  --bg-color-secondary: #f7f9fc;
+  --bg-color-tertiary: #eef2f7;
+  --bg-color-blur: rgba(255, 255, 255, 0.85);
+
+  // Text
+  --text-color: #1a2a3a;
+  --text-color-light: #3a4a5a;
+  --text-color-lighter: #5a6a7a;
+  --text-color-lightest: #8a9aaa;
+
+  // Border
+  --border-color: #e2e8f0;
+  --border-color-light: #edf2f7;
+
+  // Card
+  --card-bg-color: #ffffff;
+  --card-border-color: #e2e8f0;
+
+  // Code
+  --code-bg-color: #f6f8fa;
+  --code-highlight-color: #fff3c0;
+  --code-line-color: #1a2a3a;
+
+  // Navbar / Sidebar
+  --navbar-bg-color: rgba(255, 255, 255, 0.92);
+  --sidebar-bg-color: #f7f9fc;
+
+  // Shadow
+  --card-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+// --- Dark mode ---
+[data-theme="dark"] {
+  // Brand
+  --theme-color: #00e0a8;
+  --theme-color-light: #33e6b8;
+  --theme-color-dark: #00c896;
+  --theme-color-darker: #00a87d;
+
+  // Background
+  --bg-color: #161821;
+  --bg-color-secondary: #1e2030;
+  --bg-color-tertiary: #252838;
+  --bg-color-blur: rgba(22, 24, 33, 0.88);
+
+  // Text
+  --text-color: #e0e4ec;
+  --text-color-light: #b0b8c4;
+  --text-color-lighter: #8892a0;
+  --text-color-lightest: #5a6470;
+
+  // Border
+  --border-color: #2e3245;
+  --border-color-light: #252838;
+
+  // Card
+  --card-bg-color: #1e2030;
+  --card-border-color: #2e3245;
+
+  // Code
+  --code-bg-color: #1a1d2a;
+  --code-highlight-color: #3a3520;
+  --code-line-color: #e0e4ec;
+
+  // Navbar / Sidebar
+  --navbar-bg-color: rgba(22, 24, 33, 0.92);
+  --sidebar-bg-color: #1a1d2a;
+
+  // Shadow
+  --card-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+// ============================================================
+// macOS Window Component
+// ============================================================
+.macos-window {
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--border-color);
+  margin: 1.2em 0;
+  background: var(--card-bg-color);
+
+  // Variant: tip (yellow)
+  &--tip .macos-titlebar {
+    background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
+    [data-theme="dark"] & {
+      background: linear-gradient(180deg, #3a3520 0%, #2a2818 100%);
+    }
+  }
+  &--tip {
+    border-color: #fbbf24;
+    [data-theme="dark"] & { border-color: #6a5a20; }
+  }
+
+  // Variant: warning (orange)
+  &--warning .macos-titlebar {
+    background: linear-gradient(180deg, #fed7aa 0%, #fdba74 100%);
+    [data-theme="dark"] & {
+      background: linear-gradient(180deg, #3a2a18 0%, #2a2010 100%);
+    }
+  }
+  &--warning {
+    border-color: #f97316;
+    [data-theme="dark"] & { border-color: #6a3a18; }
+  }
+
+  // Variant: danger (red)
+  &--danger .macos-titlebar {
+    background: linear-gradient(180deg, #fecaca 0%, #fca5a5 100%);
+    [data-theme="dark"] & {
+      background: linear-gradient(180deg, #3a1a1a 0%, #2a1010 100%);
+    }
+  }
+  &--danger {
+    border-color: #ef4444;
+    [data-theme="dark"] & { border-color: #6a2020; }
+  }
+}
+
+.macos-titlebar {
+  display: flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 14px;
+  background: linear-gradient(180deg, #f0f0f0 0%, #e4e4e4 100%);
+  [data-theme="dark"] & {
+    background: linear-gradient(180deg, #2a2d3a 0%, #22252f 100%);
+  }
+  border-bottom: 1px solid var(--border-color);
+  user-select: none;
+}
+
+.macos-dots {
+  display: flex;
+  gap: 7px;
+  flex-shrink: 0;
+
+  span {
+    display: block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 0.5px solid rgba(0, 0, 0, 0.1);
+  }
+  .dot-red { background: #ff5f57; }
+  .dot-yellow { background: #febc2e; }
+  .dot-green { background: #28c840; }
+}
+
+.macos-title {
+  flex: 1;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-color-light);
+  margin-right: 40px; // balance the dots on left
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.macos-content {
+  padding: 16px 18px;
+  background: var(--card-bg-color);
+  color: var(--text-color);
+
+  // If content is a code block, remove its default styling
+  div[class*="language-"] {
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+}
+
+// ============================================================
+// Laser Animation (for homepage background)
+// ============================================================
+@keyframes laser-rotate {
+  0% { transform: rotate(0deg) scale(1.2); opacity: 0.12; }
+  50% { transform: rotate(180deg) scale(1.5); opacity: 0.08; }
+  100% { transform: rotate(360deg) scale(1.2); opacity: 0.12; }
+}
+
+@keyframes laser-pulse {
+  0%, 100% { opacity: 0.06; }
+  50% { opacity: 0.14; }
+}
+
+.laser-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9998;
+  pointer-events: none;
+  overflow: hidden;
+
+  &__beam {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200vmax;
+    height: 200vmax;
+    transform: translate(-50%, -50%);
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg,
+      var(--theme-color) 10deg,
+      transparent 20deg,
+      transparent 90deg,
+      var(--theme-color) 100deg,
+      transparent 110deg,
+      transparent 180deg,
+      var(--theme-color) 190deg,
+      transparent 200deg,
+      transparent 270deg,
+      var(--theme-color) 280deg,
+      transparent 290deg
+    );
+    mix-blend-mode: screen;
+    animation: laser-rotate 12s linear infinite;
+    filter: blur(40px);
+
+    [data-theme="dark"] & {
+      mix-blend-mode: screen;
+      opacity: 0.5;
+    }
+  }
+
+  &__glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 600px;
+    height: 600px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, var(--theme-color) 0%, transparent 70%);
+    mix-blend-mode: screen;
+    animation: laser-pulse 4s ease-in-out infinite;
+    filter: blur(60px);
+    opacity: 0.08;
+  }
+}
+
+// ============================================================
+// SVG Animated Characters (lobster + horse)
+// Run along the TOP and BOTTOM edges of the screen
+// so they are always visible (not blocked by hero content)
+// ============================================================
+@keyframes run-right {
+  0% { transform: translateX(-150px); }
+  100% { transform: translateX(calc(100vw + 150px)); }
+}
+
+@keyframes run-left {
+  0% { transform: translateX(calc(100vw + 150px)); }
+  100% { transform: translateX(-150px); }
+}
+
+.svg-creature {
+  position: fixed;
+  width: 100px;
+  height: 100px;
+  opacity: 0.75;
+  pointer-events: none;
+  z-index: 9999;
+  will-change: transform;
+
+  [data-theme="dark"] & {
+    opacity: 0.85;
+  }
+
+  &--lobster {
+    animation: run-right 20s linear infinite;
+    top: 5%;
+    filter: drop-shadow(0 0 12px #ff6b6b) drop-shadow(0 0 20px rgba(255,107,107,0.4));
+    &--2 { top: auto; bottom: 5%; animation-duration: 25s; animation-delay: -5s; width: 80px; height: 80px; }
+    &--3 { top: 50%; animation-duration: 22s; animation-delay: -12s; width: 90px; height: 90px; }
+  }
+
+  &--horse {
+    animation: run-left 22s linear infinite;
+    top: 15%;
+    filter: drop-shadow(0 0 12px #00e0a8) drop-shadow(0 0 20px rgba(0,224,168,0.4));
+    &--2 { top: auto; bottom: 15%; animation-duration: 28s; animation-delay: -8s; width: 110px; height: 110px; }
+    &--3 { top: 60%; animation-duration: 24s; animation-delay: -16s; width: 85px; height: 85px; }
+  }
+}
+
+// ============================================================
+// TUI/GUI Tabs
+// ============================================================
+.tui-gui-tabs {
+  margin: 1.2em 0;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+  background: var(--card-bg-color);
+}
+
+.tui-gui-tabs__header {
+  display: flex;
+  background: var(--bg-color-secondary);
+  border-bottom: 1px solid var(--border-color);
+  padding: 4px;
+  gap: 4px;
+}
+
+.tui-gui-tabs__btn {
+  flex: 1;
+  padding: 8px 20px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-color-lighter);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: var(--font-family);
+
+  &:hover {
+    color: var(--text-color);
+    background: var(--bg-color-tertiary);
+  }
+
+  &--active {
+    background: var(--card-bg-color);
+    color: var(--theme-color);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    [data-theme="dark"] & {
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    }
+  }
+}
+
+.tui-gui-tabs__content {
+  padding: 18px;
+  background: var(--card-bg-color);
+}
+
+.tui-gui-tabs__pane {
+  display: none;
+
+  &--active {
+    display: block;
+  }
+}
+
+// ============================================================
+// Homepage hero enhancement
+// ============================================================
+.home-hero-enhanced {
+  position: relative;
+  z-index: 1;
+}
