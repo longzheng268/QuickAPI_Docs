@@ -3,6 +3,7 @@ home: true
 title: QuickAPI Documentation
 heroText: QuickAPI
 tagline: Fast, Stable, and Efficient AI LLM API Service Platform
+heroFullScreen: true
 actions:
   - text: Quick Start →
     link: /en/guide/
@@ -21,6 +22,8 @@ features:
     details: Flexible billing based on token usage, no minimum consumption limit
 footer: MIT Licensed | Copyright © 2025-2026 QuickAPI
 ---
+
+<AnimatedBackground />
 
 ## 🚀 Quick Integration
 

@@ -27,9 +27,11 @@ Skills 是一种轻量级扩展协议,让 AI 编辑器(如 Claude Code、Codex�
 | **OpenCode** | 开源 AI 编程工具 | 支持 TUI / APP 双版本 |
 | **MimoCode** | AI 编程助手 | 轻量级 AI 编码工具 |
 
-::: tip 提示
+<MacosWindow title="💡 提示" variant="tip">
+
 任何支持 Skills 协议的 AI 工具都可以与 QuickAPI 配合使用。如果你的工具不在列表中,请参考其文档了解如何配置自定义 Skills。
-:::
+
+</MacosWindow>
 
 ## 安装与配置
 
@@ -65,6 +67,8 @@ Claude Code 支持通过环境变量或配置文件进行设置:
 
 **环境变量方式:**
 
+<MacosWindow title="终端 — Claude Code 环境变量">
+
 ```bash
 # Linux / macOS
 export ANTHROPIC_BASE_URL="https://api.quickapi.store/v1"
@@ -75,9 +79,13 @@ $env:ANTHROPIC_BASE_URL="https://api.quickapi.store/v1"
 $env:ANTHROPIC_API_KEY="YOUR_API_KEY"
 ```
 
+</MacosWindow>
+
 **配置文件方式:**
 
 在 `~/.claude/config.json` 中添加:
+
+<MacosWindow title="终端 — 编辑 ~/.claude/config.json">
 
 ```json
 {
@@ -86,12 +94,16 @@ $env:ANTHROPIC_API_KEY="YOUR_API_KEY"
 }
 ```
 
+</MacosWindow>
+
 :::
 ::: tab "OpenAI Codex"
 
 Codex 支持通过环境变量或配置文件进行设置:
 
 **环境变量方式:**
+
+<MacosWindow title="终端 — Codex 环境变量">
 
 ```bash
 # Linux / macOS
@@ -103,9 +115,13 @@ $env:OPENAI_BASE_URL="https://api.quickapi.store/v1"
 $env:OPENAI_API_KEY="YOUR_API_KEY"
 ```
 
+</MacosWindow>
+
 **配置文件方式:**
 
 在 `~/.codex/config.toml` 中添加:
+
+<MacosWindow title="终端 — 编辑 ~/.codex/config.toml">
 
 ```toml
 [api]
@@ -113,10 +129,14 @@ base_url = "https://api.quickapi.store/v1"
 key = "YOUR_API_KEY"
 ```
 
+</MacosWindow>
+
 :::
 ::: tab "OpenClaw"
 
 OpenClaw 是一个自托管 AI 助手平台,支持通过 Web 界面配置:
+
+<MacosWindow title="OpenClaw — Web UI 配置步骤">
 
 1. 登录 OpenClaw 管理面板
 2. 进入 **设置** -> **API 配置**
@@ -126,10 +146,14 @@ OpenClaw 是一个自托管 AI 助手平台,支持通过 Web 界面配置:
 
 配置完成后,你可以在对话中直接调用 `/newapi` 指令来管理 QuickAPI 资源。
 
+</MacosWindow>
+
 :::
 ::: tab "Cursor / Windsurf"
 
 Cursor 和 Windsurf 都支持自定义 API 配置:
+
+<MacosWindow title="Cursor / Windsurf — 设置步骤">
 
 1. 打开编辑器设置 (`Ctrl/Cmd + ,`)
 2. 找到 **AI 设置** 或 **模型设置**
@@ -138,6 +162,8 @@ Cursor 和 Windsurf 都支持自定义 API 配置:
    - API Base URL: `https://api.quickapi.store/v1`
    - API Key: 你的 API Key
    - 模型名称: 参考模型广场
+
+</MacosWindow>
 
 :::
 ::::
@@ -148,21 +174,33 @@ Cursor 和 Windsurf 都支持自定义 API 配置:
 
 在 AI 编辑器中直接询问:
 
+<MacosWindow title="示例提示">
+
 ```
 有哪些可用的模型?
 ```
 
+</MacosWindow>
+
 ### 查看账户余额
+
+<MacosWindow title="示例提示">
 
 ```
 我的账户余额是多少?
 ```
 
+</MacosWindow>
+
 ### 切换当前模型
+
+<MacosWindow title="示例提示">
 
 ```
 切换到 gpt-4o-mini 模型
 ```
+
+</MacosWindow>
 
 ## 常见问题
 

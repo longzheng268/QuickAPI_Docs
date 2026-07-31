@@ -12,17 +12,30 @@ order: 1
 
 访问 [QuickAPI 官网](https://api.quickapi.store) 注册账号。
 
+<img src="../../public/images/quickstart/register-page.png" alt="注册页面" style="border-radius:8px;border:1px solid var(--border-color);" />
+
+> 👆 填写邮箱和密码，点击 **注册** 按钮创建账号。
+
 ## 2. 获取 API Key
 
 登录后，在控制台的 **API Keys** 页面创建您的 API Key。
 
-::: warning ⚠️ 安全提示
+<img src="../../public/images/quickstart/api-keys-page.png" alt="API Keys 页面" style="border-radius:8px;border:1px solid var(--border-color);" />
+
+> 👆 点击 **创建** 按钮生成新的 API Key。请复制并妥善保存。
+
+<MacosWindow title="⚠️ 安全提示" variant="warning">
+
 请妥善保管您的 API Key，不要泄露给他人。如发现 Key 泄露，请立即在控制台重新生成。
-:::
+
+</MacosWindow>
 
 ## 3. 发起第一个请求
 
-### 使用 curl
+<CodeTabs :tabs="['curl', 'Python', 'Node.js']">
+<template #tab-0>
+
+<MacosWindow title="终端 — curl 请求">
 
 ```bash
 curl https://api.quickapi.store/v1/chat/completions \
@@ -36,7 +49,12 @@ curl https://api.quickapi.store/v1/chat/completions \
   }'
 ```
 
-### 使用 Python (OpenAI SDK)
+</MacosWindow>
+
+</template>
+<template #tab-1>
+
+<MacosWindow title="终端 — Python (OpenAI SDK)">
 
 ```python
 from openai import OpenAI
@@ -56,7 +74,12 @@ response = client.chat.completions.create(
 print(response.choices[0].message.content)
 ```
 
-### 使用 Node.js
+</MacosWindow>
+
+</template>
+<template #tab-2>
+
+<MacosWindow title="终端 — Node.js">
 
 ```javascript
 import OpenAI from 'openai';
@@ -75,6 +98,11 @@ const response = await client.chat.completions.create({
 
 console.log(response.choices[0].message.content);
 ```
+
+</MacosWindow>
+
+</template>
+</CodeTabs>
 
 ## 4. 选择接入地址
 

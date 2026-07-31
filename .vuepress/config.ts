@@ -71,6 +71,14 @@ export default defineUserConfig({
               ],
             },
           ],
+          '/zh/pricing/': [
+            {
+              text: '价格说明',
+              children: [
+                '/zh/pricing/README.md',
+              ],
+            },
+          ],
         },
       },
       '/en/': {
@@ -114,18 +122,20 @@ export default defineUserConfig({
               ],
             },
           ],
+          '/en/pricing/': [
+            {
+              text: 'Pricing',
+              children: [
+                '/en/pricing/README.md',
+              ],
+            },
+          ],
         },
       },
     },
 
-    plugins: {
-      mdEnhance: {
-        tabs: true,
-        codetabs: true,
-        demo: true,
-        chart: true,
-        mermaid: true,
-      },
+    markdown: {
+      tabs: true,
     },
   }),
 

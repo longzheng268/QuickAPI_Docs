@@ -4,12 +4,20 @@ const path = require('path');
 const publicDir = path.join(__dirname, 'public');
 const distDir = path.join(__dirname, '.vuepress', 'dist');
 
-if (fs.existsSync(publicDir)) {
-  const files = fs.readdirSync(publicDir);
-  for (const file of files) {
-    const src = path.join(publicDir, file);
-    const dst = path.join(distDir, file);
+function copyRecursive(src, dst) {
+  const stat = fs.statSync(src);
+  if (stat.isDirectory()) {
+    if (!fs.existsSync(dst)) fs.mkdirSync(dst, { recursive: true });
+    const entries = fs.readdirSync(src);
+    for (const entry of entries) {
+      copyRecursive(path.join(src, entry), path.join(dst, entry));
+    }
+  } else {
     fs.copyFileSync(src, dst);
-    console.log('Copied: ' + file);
+    console.log('Copied: ' + path.relative(publicDir, src));
   }
+}
+
+if (fs.existsSync(publicDir)) {
+  copyRecursive(publicDir, distDir);
 }

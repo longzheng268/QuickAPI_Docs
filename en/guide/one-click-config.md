@@ -12,13 +12,23 @@ order: 2
 
 Download and install from the [CC-Switch official website](https://cc-switch.io).
 
-::: warning ⚠️ GNU/Linux Users
+<img src="../../public/images/one-click-config/cc-switch-main.png" alt="CC-Switch Main Interface" style="border-radius:8px;border:1px solid var(--border-color);" />
+
+> 👆 This is the CC-Switch main interface. The toolbar at the top provides access to configuration, node management, and usage query features.
+
+<MacosWindow title="⚠️ GNU/Linux Users" variant="warning">
+
 CC-Switch primarily supports Windows and macOS. If you're on Ubuntu/Debian (especially ROS engineers), you may not be able to install it. Please jump to the [Manual Configuration Guide](./manual-config.md).
-:::
+
+</MacosWindow>
 
 ## Step 2: Add QuickAPI Configuration
 
 Open CC-Switch, click **Add Configuration**, and fill in:
+
+<img src="../../public/images/one-click-config/cc-switch-config-form.png" alt="CC-Switch Configuration Form" style="border-radius:8px;border:1px solid var(--border-color);" />
+
+> 👆 Fill in the configuration form with your QuickAPI details (Name, Base URL, API Key).
 
 | Field | Value |
 |-------|-------|
@@ -30,6 +40,11 @@ Open CC-Switch, click **Add Configuration**, and fill in:
 ## Step 3: Select Your AI Tool
 
 In CC-Switch's tool list, click the **Enable** button next to the tool you want to use.
+
+<img src="../../public/images/manual-config/cc-switch-tool-list.png" alt="CC-Switch Tool List" style="border-radius:8px;border:1px solid var(--border-color);" />
+
+> 👆 Select your target tool in the list, then click **Enable**. This is where TUI tools and desktop APP tools are managed together.
+
 
 | Tool | Description | Version |
 |------|-------------|---------|
@@ -44,9 +59,11 @@ In CC-Switch's tool list, click the **Enable** button next to the tool you want 
 | **OpenClaw** | Open-source AI coding tool | TUI |
 | **MimoCode** | Lightweight AI coding assistant | TUI |
 
-::: tip 💡 One-click done
+<MacosWindow title="💡 One-click done" variant="tip">
+
 Once enabled, CC-Switch automatically configures the API address and Key for all selected tools. No manual config file editing needed.
-:::
+
+</MacosWindow>
 
 ---
 
@@ -70,9 +87,15 @@ CC-Switch supports **adding all nodes simultaneously** and automatically testing
 4. CC-Switch tests latency for each node
 5. Automatically selects the fastest node after testing
 
-::: tip 💡 Recommendation
+<img src="../../public/images/one-click-config/cc-switch-speed-test.png" alt="CC-Switch Speed Test" style="border-radius:8px;border:1px solid var(--border-color);" />
+
+> 👆 After clicking **Auto Speed Test**, CC-Switch tests each node's latency and automatically selects the fastest one.
+
+<MacosWindow title="💡 Recommendation" variant="tip">
+
 Enable **Auto Switch** feature. When the current node becomes unavailable, CC-Switch automatically switches to another available node.
-:::
+
+</MacosWindow>
 
 ---
 
@@ -80,19 +103,25 @@ Enable **Auto Switch** feature. When the current node becomes unavailable, CC-Sw
 
 CC-Switch can show your account balance and usage in real-time.
 
-::: danger ⚠️ Important: Two Different Tokens!
+<MacosWindow title="⚠️ Important: Two Different Tokens!" variant="danger">
+
 | Type | Purpose | Where to Get |
 |------|---------|-------------|
 | **API Key** | Call AI APIs | Console → **API Keys** |
 | **Access Token** | Query usage/balance | Console → **Personal Security Settings** |
 
 These are **completely different**! Do not confuse them.
-:::
+
+</MacosWindow>
+
+<img src="../../public/images/one-click-config/cc-switch-usage-query.png" alt="CC-Switch Usage Query" style="border-radius:8px;border:1px solid var(--border-color);" />
 
 ### Configuration Steps
 
 1. In CC-Switch, click **Usage Query** → **Enable**
 2. Select **NEWAPI** as preset template
+
+> 👆 Enable usage query and select **NEWAPI** as the preset template for QuickAPI balance checking.
 3. **Access Token**: Copy from [QuickAPI Console](https://api.quickapi.store) → **Personal Security Settings**
 4. Paste into CC-Switch and save
 
@@ -108,6 +137,8 @@ Before installing TUI tools, configure domestic mirrors for faster downloads:
 
 #### npm Mirror
 
+<MacosWindow title="Terminal — npm Mirror">
+
 ```bash
 # Use Taobao mirror
 npm config set registry https://registry.npmmirror.com
@@ -116,7 +147,11 @@ npm config set registry https://registry.npmmirror.com
 npm config get registry
 ```
 
+</MacosWindow>
+
 #### nvm Mirror
+
+<MacosWindow title="Terminal — nvm Mirror">
 
 ```bash
 # Set nvm mirror
@@ -126,11 +161,18 @@ export NVM_NODEJS_ORG_MIRROR=https://npmmirror.com/mirrors/node
 $env:NVM_NODEJS_ORG_MIRROR="https://npmmirror.com/mirrors/node"
 ```
 
+</MacosWindow>
+
 ---
 
 ### Codex
 
+<TuiGuiTabs>
+<template #tui>
+
 #### TUI Version
+
+<MacosWindow title="Terminal — Install & Configure Codex TUI">
 
 ```bash
 # 1. Install (using domestic mirror)
@@ -150,9 +192,14 @@ $env:OPENAI_API_KEY="YOUR_API_KEY"
 codex
 ```
 
+
+</MacosWindow>
+
 #### Config File
 
 Add to `~/.codex/config.toml`:
+
+<MacosWindow title="Terminal — Edit ~/.codex/config.toml">
 
 ```toml
 [api]
@@ -160,17 +207,34 @@ base_url = "https://api.quickapi.store/v1"
 key = "YOUR_API_KEY"
 ```
 
+</MacosWindow>
+
+</template>
+<template #gui>
+
 #### APP Version
+
+<MacosWindow title="Codex APP — Settings">
 
 Download from OpenAI official website, then configure in settings:
 - API Base URL: `https://api.quickapi.store/v1`
 - API Key: `YOUR_API_KEY`
 
+</MacosWindow>
+
+</template>
+</TuiGuiTabs>
+
 ---
 
 ### Claude Code
 
+<TuiGuiTabs>
+<template #tui>
+
 #### TUI Version
+
+<MacosWindow title="Terminal — Install & Configure Claude Code TUI">
 
 ```bash
 # 1. Install (using domestic mirror)
@@ -190,9 +254,14 @@ $env:ANTHROPIC_API_KEY="YOUR_API_KEY"
 claude
 ```
 
+
+</MacosWindow>
+
 #### Config File
 
 Add to `~/.claude/config.json`:
+
+<MacosWindow title="Terminal — Edit ~/.claude/config.json">
 
 ```json
 {
@@ -201,17 +270,34 @@ Add to `~/.claude/config.json`:
 }
 ```
 
+</MacosWindow>
+
+</template>
+<template #gui>
+
 #### APP Version
+
+<MacosWindow title="Claude Code APP — Settings">
 
 Download from Anthropic official website, then configure in settings:
 - API Base URL: `https://api.quickapi.store/v1`
 - API Key: `YOUR_API_KEY`
 
+</MacosWindow>
+
+</template>
+</TuiGuiTabs>
+
 ---
 
 ### OpenCode
 
+<TuiGuiTabs>
+<template #tui>
+
 #### TUI Version
+
+<MacosWindow title="Terminal — Install & Configure OpenCode TUI">
 
 ```bash
 # 1. Install (using domestic mirror)
@@ -231,9 +317,14 @@ $env:OPENAI_API_KEY="YOUR_API_KEY"
 opencode
 ```
 
+
+</MacosWindow>
+
 #### Config File
 
 Add to OpenCode config file:
+
+<MacosWindow title="Terminal — config.json">
 
 ```json
 {
@@ -243,11 +334,23 @@ Add to OpenCode config file:
 }
 ```
 
+</MacosWindow>
+
+</template>
+<template #gui>
+
 #### APP Version
+
+<MacosWindow title="OpenCode APP — Settings">
 
 Download from official website, then configure in settings:
 - API Base URL: `https://api.quickapi.store/v1`
 - API Key: `YOUR_API_KEY`
+
+</MacosWindow>
+
+</template>
+</TuiGuiTabs>
 
 ---
 
@@ -255,7 +358,7 @@ Download from official website, then configure in settings:
 
 #### Roocode
 
-Add to VSCode settings (`settings.json`):
+<MacosWindow title="VSCode — settings.json">
 
 ```json
 {
@@ -265,7 +368,11 @@ Add to VSCode settings (`settings.json`):
 }
 ```
 
+</MacosWindow>
+
 #### Codex (VSCode)
+
+<MacosWindow title="VSCode — settings.json">
 
 ```json
 {
@@ -274,7 +381,11 @@ Add to VSCode settings (`settings.json`):
 }
 ```
 
+</MacosWindow>
+
 #### Claude Code (VSCode)
+
+<MacosWindow title="VSCode — settings.json">
 
 ```json
 {
@@ -283,7 +394,11 @@ Add to VSCode settings (`settings.json`):
 }
 ```
 
+</MacosWindow>
+
 #### VSCode Copilot (OpenAI Compatible Extension)
+
+<MacosWindow title="VSCode — settings.json">
 
 ```json
 {
@@ -293,11 +408,15 @@ Add to VSCode settings (`settings.json`):
 }
 ```
 
+</MacosWindow>
+
 ---
 
 ### Hermes
 
 #### Environment Variables
+
+<MacosWindow title="Terminal — Env Vars">
 
 ```bash
 # Linux / macOS
@@ -309,9 +428,13 @@ $env:OPENAI_BASE_URL="https://api.quickapi.store/v1"
 $env:OPENAI_API_KEY="YOUR_API_KEY"
 ```
 
+</MacosWindow>
+
 #### Config File
 
 Create or edit `config.json` in Hermes config directory:
+
+<MacosWindow title="Terminal — config.json">
 
 ```json
 {
@@ -321,11 +444,15 @@ Create or edit `config.json` in Hermes config directory:
 }
 ```
 
+</MacosWindow>
+
 ---
 
 ### OpenClaw
 
 #### Environment Variables
+
+<MacosWindow title="Terminal — Env Vars">
 
 ```bash
 # Linux / macOS
@@ -337,9 +464,13 @@ $env:OPENAI_BASE_URL="https://api.quickapi.store/v1"
 $env:OPENAI_API_KEY="YOUR_API_KEY"
 ```
 
+</MacosWindow>
+
 #### Config File
 
 Edit in OpenClaw config directory:
+
+<MacosWindow title="Terminal — config.json">
 
 ```json
 {
@@ -350,11 +481,26 @@ Edit in OpenClaw config directory:
 }
 ```
 
+</MacosWindow>
+
 ---
 
 ### MimoCode
 
+::: warning ⚠️ Platform-Specific Installation
+MimoCode requires **platform-specific packages**. Before configuring, install with the correct command for your OS:
+
+| Platform | Install Command |
+|----------|----------------|
+| **Windows** | `npm install -g @mimo-ai/cli @mimo-ai/mimocode-windows-x64` |
+| **GNU/Linux** | `npm install -g @mimo-ai/cli` |
+| **macOS** | `npm install -g @mimo-ai/cli` |
+| **Unix** | Official Unix installation method is not documented. Please contact `quickapi@lz-0315.com` for support. |
+:::
+
 #### Environment Variables
+
+<MacosWindow title="Terminal — Env Vars">
 
 ```bash
 # Linux / macOS
@@ -366,9 +512,13 @@ $env:OPENAI_BASE_URL="https://api.quickapi.store/v1"
 $env:OPENAI_API_KEY="YOUR_API_KEY"
 ```
 
+</MacosWindow>
+
 #### Config File
 
 Add to MimoCode config file:
+
+<MacosWindow title="Terminal — config.json">
 
 ```json
 {
@@ -378,8 +528,9 @@ Add to MimoCode config file:
 }
 ```
 
----
+</MacosWindow>
 
+---
 
 ---
 
@@ -409,9 +560,11 @@ Most applications only need the following information to connect to QuickAPI:
 | API Key | Your API Key | Get from console |
 | Model Name | Refer to Model Plaza | Real-time model list |
 
-::: tip Tip
+<MacosWindow title="💡 Tip" variant="tip">
+
 Refer to each application's official documentation for specific configuration steps. If the application supports OpenAI compatible mode, it can directly connect to QuickAPI.
-:::
+
+</MacosWindow>
 
 ## ❓ FAQ
 
