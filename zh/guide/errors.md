@@ -4,9 +4,21 @@ icon: triangle-exclamation
 order: 3
 ---
 
-# 错误处理
+# 错误处理与新手排查
 
-当 API 请求出错时，服务器会返回标准的 JSON 格式错误响应。
+## 🆘 新手报错速查（按现象找答案）
+
+遇到报错不用慌，**绝大多数问题都是下面这 5 种之一**：
+
+| 你看到的报错 / 现象 | 最常见原因 | 怎么立刻解决 |
+|--------------------|-----------|-------------|
+| **`404 Not Found`** / 提示“接口不存在”或“请求地址错误” | **地址漏了 `/v1`**，或者软件要求写完整路径 | 1. 先试试把地址改成 `https://api.quickapi.store/v1`（大多数国产软件必须加 `/v1`）<br>2. 还是 404 → 换成完整 Chat 协议地址 `https://api.quickapi.store/v1/chat/completions`（如 **WorkBuddy**）<br>3. 如果报错里出现 `/v1/v1` → 去掉你多填的 `/v1` |
+| **`401 Unauthorized`** / `Invalid API Key` | Key 填错、多了空格，或填成了**访问令牌** | 1. 确认复制的是 **API Keys** 页面以 `sk-` 开头的密钥（不是「个人安全设置」里的访问令牌）<br>2. 删除粘贴时可能多出来的空格或换行 |
+| **`model_not_found`** / 提示“模型不存在” | 模型名字拼错、大小写不对，或该 Key 没权限 | 去控制台 **模型广场** 或 [模型列表](../api/models.md) 直接复制准确的模型 ID |
+| **`402` / `insufficient_quota`** / 提示“余额不足” | 账户余额不够或该 Key 设了配额上限 | 使用 `https://api.quickapi.store` 登录充值，或检查 Key 的配额限制 |
+| **超时 / 连接失败 / 一直转圈** | 当前节点在你所在网络下较慢或不通 | 切换其他接入节点：`api-bj.quickapi.store/v1` 或 `quickapi.lz-0315.com/v1`（如为 WorkBuddy 等需保留 `/chat/completions`） |
+
+---
 
 ## 错误响应格式
 

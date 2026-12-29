@@ -25,9 +25,41 @@ footer: MIT Licensed | Copyright © 2025-2026 QuickAPI
 
 <AnimatedBackground />
 
-## 🚀 Quick Integration
+## 👋 New Here? Get Started in 3 Steps
 
-QuickAPI provides OpenAI-compatible API interfaces. Just modify `base_url` and `api_key` to get started.
+No coding required! Think of QuickAPI as a "universal AI switch": register one account, grab one API Key, and use GPT, Claude, Gemini, DeepSeek, Kimi, Qwen, and more inside almost any AI app.
+
+1. **Register & Recharge**: Open [https://api.quickapi.store](https://api.quickapi.store), create an account, and top up as needed (pay-as-you-go).
+2. **Create an API Key**: Log in, go to **API Keys**, click Create, and copy the key starting with `sk-` (no extra spaces).
+3. **Paste the Right URL into Your App**: Enter the matching **API URL** + **API Key** + **Model Name** in your AI software and start chatting.
+
+👉 **Brand new to APIs?** Follow the [Beginner Step-by-Step Guide →](/en/guide/quickstart.html)
+
+## 🌐 Access Points (⚠️ Pay Attention to `/v1`!)
+
+Different apps expect different URL formats. **Many AI clients (especially Chinese desktop apps) fail if you omit `/v1`**, while some tools like **WorkBuddy** require the **full Chat Completions URL**. Use the table below:
+
+| Access Node | Base URL (with `/v1`, **most apps use this**) | Full Chat URL (for **WorkBuddy**, etc.) | Best For |
+|-------------|----------------------------------------------|----------------------------------------|----------|
+| Direct to Alibaba Cloud ESA (**Default**) | `https://api.quickapi.store/v1` | `https://api.quickapi.store/v1/chat/completions` | General / Default |
+| Beijing Tencent Cloud → Alibaba Cloud ESA | `https://api-bj.quickapi.store/v1` | `https://api-bj.quickapi.store/v1/chat/completions` | North China |
+| Hong Kong Cloudflare Tunnel | `https://quickapi.lz-0315.com/v1` | `https://quickapi.lz-0315.com/v1/chat/completions` | Hong Kong / Overseas |
+| IX Direct Link to Tencent Cloud | `https://api-bj.lz-0315.com/v1` | `https://api-bj.lz-0315.com/v1/chat/completions` | IX backbone direct to Beijing |
+
+::: tip 💡 Not Sure Which URL to Enter? 3-Second Rule
+- **Start with `/v1`**: `https://api.quickapi.store/v1` (most apps, OpenAI-compatible plugins, and Chinese clients expect this)
+- **Getting a `404` or endpoint error?**: Switch to the full URL `https://api.quickapi.store/v1/chat/completions` (e.g., **WorkBuddy**)
+- **Only omit `/v1`** (`https://api.quickapi.store`) if the app says it appends `/v1` automatically or you see `/v1/v1` in an error
+:::
+
+::: warning ⚠️ Payment Reminder
+Login and payment **must use** `https://api.quickapi.store`. Only this address has been verified with the payment gateway.
+If you use other addresses for payment, please contact customer service.
+:::
+
+## 🚀 Quick Code Example (Developers)
+
+QuickAPI provides OpenAI-compatible API interfaces. Just modify `base_url` (with `/v1`) and `api_key` to get started:
 
 ```python
 from openai import OpenAI
@@ -44,23 +76,10 @@ response = client.chat.completions.create(
 print(response.choices[0].message.content)
 ```
 
-## 🌐 Access Points
-
-| Access Method | URL | Description |
-|--------------|-----|-------------|
-| Beijing Tencent Cloud → Alibaba Cloud ESA | `https://api-bj.quickapi.store` | Via Beijing Tencent Cloud to Alibaba Cloud ESA |
-| Direct to Alibaba Cloud ESA | `https://api.quickapi.store` | Default recommended access point |
-| Hong Kong Cloudflare Tunnel | `https://quickapi.lz-0315.com` | For Hong Kong/overseas users |
-| IX Direct Link to Tencent Cloud | `api-bj.lz-0315.com` | Equivalent to direct connection to Beijing Tencent Cloud |
-
-::: warning ⚠️ Payment Reminder
-Payment **must use** `https://api.quickapi.store`. Only this address has been verified with the payment gateway.
-If you use other addresses for payment, please contact customer service.
-:::
-
 ## 📖 Documentation
 
-- [Guide](/en/guide/) - Learn how to use QuickAPI
+- [Beginner Quick Start](/en/guide/quickstart.html) - Step-by-step from first opening the site
+- [Guide](/en/guide/) - One-click setup (CC-Switch), manual config, and troubleshooting
 - [API Reference](/en/api/) - Detailed API documentation
 - [Models](/en/api/models.html) - Get available AI models (OpenAI / Anthropic compatible)
 - [Pricing](/en/pricing/) - Billing and exchange rate explanation

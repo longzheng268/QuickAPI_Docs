@@ -4,9 +4,21 @@ icon: triangle-exclamation
 order: 3
 ---
 
-# Error Handling — QuickAPI\_快快API网络商店
+# Error Handling & Beginner Troubleshooting
 
-When an API request fails, the server returns a standard JSON error response.
+## 🆘 Quick Troubleshooting (Find by Symptom)
+
+Most beginner errors fall into one of these **5 cases**:
+
+| Error / Symptom | Most Likely Cause | Quick Fix |
+|-----------------|-------------------|-----------|
+| **`404 Not Found`** / "endpoint not found" | **Missing `/v1`**, or app needs the full Chat URL | 1. Change URL to `https://api.quickapi.store/v1` (required by most apps / Chinese clients)<br>2. Still 404? Use the full URL `https://api.quickapi.store/v1/chat/completions` (e.g., **WorkBuddy**)<br>3. If the error shows `/v1/v1`, remove the extra `/v1` |
+| **`401 Unauthorized`** / `Invalid API Key` | Wrong key, extra spaces, or pasted **Access Token** | 1. Make sure you copied an `sk-...` key from **API Keys** (not the Access Token from Personal Security Settings)<br>2. Trim any extra spaces or newlines |
+| **`model_not_found`** | Wrong model spelling/case or restricted key | Copy the exact Model ID from **Model Square** or [Models](../api/models.md) |
+| **`402` / `insufficient_quota`** | Out of credit or key quota reached | Recharge at `https://api.quickapi.store` or check the key's quota limit |
+| **Timeout / Connection Failed** | Node is slow or blocked on your network | Try another node: `api-bj.quickapi.store/v1` or `quickapi.lz-0315.com/v1` (keep `/chat/completions` for WorkBuddy, etc.) |
+
+---
 
 ## Error Response Format
 

@@ -6,7 +6,14 @@ order: 2
 
 # 认证方式
 
-QuickAPI 使用 API Key 进行身份验证。每个请求都需要在 HTTP Header 中携带您的 API Key。
+QuickAPI 使用 API Key 进行身份验证。在软件里直接把 Key 粘贴到 **API Key** 输入框即可；如果是自己写代码调用，则需要在 HTTP Header 中携带它。
+
+::: danger ⚠️ 千万别搞混：API Key ≠ 访问令牌！
+| 类型 | 长什么样 / 在哪获取 | 用来干什么 |
+|------|--------------------|-----------|
+| **API Key** | 控制台 → **API Keys**（以 `sk-` 开头） | **调用 AI 对话 / 写代码**（填进软件的 API Key 栏） |
+| **访问令牌（Access Token）** | 控制台 → **个人安全设置** | 仅用于 CC-Switch 等工具**查询账户余额**，不能用来对话！ |
+:::
 
 ## 获取 API Key
 

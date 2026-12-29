@@ -6,7 +6,14 @@ order: 2
 
 # Authentication — QuickAPI\_快快API网络商店
 
-QuickAPI uses API Keys for authentication. Each request must include your API Key in the HTTP Header.
+QuickAPI uses API Keys for authentication. In desktop apps, simply paste your Key into the **API Key** field. If you are calling the API from code, include it in the HTTP Header.
+
+::: danger ⚠️ Do Not Confuse: API Key ≠ Access Token!
+| Type | Where to Get | Purpose |
+|------|--------------|---------|
+| **API Key** | Console → **API Keys** (starts with `sk-`) | **Call AI models / chat** (paste into your app's API Key field) |
+| **Access Token** | Console → **Personal Security Settings** | Only for **querying balance** in tools like CC-Switch — cannot be used for chat! |
+:::
 
 ## Getting an API Key
 

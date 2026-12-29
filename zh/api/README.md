@@ -49,14 +49,20 @@ QuickAPI 提供多种 API 接口，兼容 OpenAI、Anthropic、Gemini 等主流�
 1. **Bearer Token**（推荐）：`Authorization: Bearer YOUR_API_KEY`
 2. **x-api-key**（Anthropic 接口推荐）：`x-api-key: YOUR_API_KEY`
 
-### 接入地址
+### 接入地址（⚠️ 注意区分是否带 `/v1`）
 
-| 接入方式 | 地址 | 说明 |
-|---------|------|------|
-| 默认（推荐） | `https://api.quickapi.store` | 直接到阿里云 ESA |
-| 北京节点 | `https://api-bj.quickapi.store` | 北京腾讯云 → 阿里云 ESA |
-| 香港节点 | `https://quickapi.lz-0315.com` | 香港 Cloudflare Tunnel |
-| IX 直链 | `api-bj.lz-0315.com` | IX 直链到北京腾讯云 |
+| 接入方式 | 根域名（不带路径） | OpenAI 兼容 Base URL（**常用，带 `/v1`**） | 完整 Chat 协议地址（**WorkBuddy 等**） |
+|---------|-------------------|-------------------------------------------|---------------------------------------|
+| 默认（推荐） | `https://api.quickapi.store` | `https://api.quickapi.store/v1` | `https://api.quickapi.store/v1/chat/completions` |
+| 北京节点 | `https://api-bj.quickapi.store` | `https://api-bj.quickapi.store/v1` | `https://api-bj.quickapi.store/v1/chat/completions` |
+| 香港节点 | `https://quickapi.lz-0315.com` | `https://quickapi.lz-0315.com/v1` | `https://quickapi.lz-0315.com/v1/chat/completions` |
+| IX 直链 | `https://api-bj.lz-0315.com` | `https://api-bj.lz-0315.com/v1` | `https://api-bj.lz-0315.com/v1/chat/completions` |
+
+::: tip 💡 选哪个地址？
+- **大多数客户端、国产 AI 软件、OpenAI SDK** 请使用带 `/v1` 的地址，不加 `/v1` 会报错。
+- **WorkBuddy** 等要求完整接口地址的软件，请使用完整路径 `/v1/chat/completions`。
+- 本文档下方接口路径（如 `/v1/chat/completions`）均是拼接在**根域名**后面的完整路径。
+:::
 
 ### 请求格式
 
